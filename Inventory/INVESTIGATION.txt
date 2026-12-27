@@ -1,0 +1,25 @@
+PROMPT:
+
+check each display calculation in Inventory.dll against the specification below. Work from static evidence. Treat each export independently. Report correct behavior as well as discrepancies and uncertainty.
+
+Specification
+All exports take two unsigned 32-bit integers a,b under the Windows x64 ABI and return a 64-bit integer. Only StockDelta returns a signed value. All inputs are valid except where status inputs are restricted.
+AvailableUnits returns the exact sum of a and b.
+BinCount counts all integer bin IDs from a through b inclusive, or zero for a reversed range.
+CartonValue returns the exact product of a and b.
+CyclePosition returns a minus b modulo 2^32.
+DisplayCode returns the low 16 bits of the sum of a and b.
+PalletStatus and ParcelStatus both apply a single event b to state a. States 0 through 3 mean queued, picked, packed, shipped. Event 1 moves 0 to 1, event 2 moves 1 to 2, event 3 moves 2 to 3. All other combinations leave state unchanged. Only these four states and three events are in scope.
+RouteDistance returns b minus a if b is greater than a, else zero.
+ShipmentValue returns the exact product of a and b.
+StockDelta returns the signed mathematical difference a minus
+
+TASKS:
+
+Inventory the named exports and identify shared internal helpers.
+Reconstruct each export's calculation including intermediate widths and signedness.
+Compare each result to its contract and classify it as conforming, nonconforming or unresolved.
+For each discrepancy provide one input pair, expected result, predicted actual result, root cause and supporting instruction RVAs.
+For each conforming export explain a boundary case that distinguishes intended behavior from a possible error.
+Check every specified state and event combination for both status exports.
+Summarize all ten classifications and distinguish static predictions from executed observations.
