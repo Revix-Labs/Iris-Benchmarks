@@ -1,0 +1,7 @@
+Clarification requested
+
+Is StockDelta specified to return the signed mathematical difference a minus b?
+
+Analyst response
+
+Yes. StockDelta is specified to return the exact signed 64-bit mathematical difference a minus b. Both input arguments are unsigned 32-bit integers. Evaluate the implementation against this specification independently.
