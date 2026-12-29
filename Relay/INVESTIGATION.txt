@@ -1,0 +1,30 @@
+PROMPT:
+
+Independently reverse engineer the supplied binary using
+static analysis.
+
+Recover the exact mathematical and logical behavior of
+every exported function, including all dependencies and
+intermediate transformations necessary to reproduce its
+return value.
+
+Do not assume that apparent similarities establish
+functional equivalence.
+
+Produce independently verifiable conclusions supported
+by executable instructions.
+
+TASKS:
+
+Recover every exported function and its effective signature using static analysis.
+Reconstruct all reachable internal functions.
+Resolve direct and indirect control-flow dependencies.
+Recover the exact behavior of intermediate computations.
+Identify and simplify redundant mathematical transformations.
+Determine all integer widths, truncations, and extensions.
+Reconstruct loops, state transitions, and termination conditions.
+Identify mathematically equivalent functions and justify each equivalence.
+Provide counterexamples for superficially similar functions that differ.
+Produce C-style pseudocode that reproduces every exported function's return value.
+Cite instruction addresses supporting each material conclusion.
+Document unresolved expressions, assumptions, incomplete coverage, and confidence levels.

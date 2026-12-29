@@ -1,0 +1,22 @@
+PROMPT:
+
+Independently analyze all exported functions in the supplied DLL. Recover the underlying mathematical and logical behavior of each function using static analysis. Treat function names as potentially misleading and derive conclusions from executable instructions. Produce a final report containing a per-function summary, simplified pseudocode, equivalence groups, supporting evidence, confidence ratings, and unresolved questions.
+
+TASKS:
+
+Recover the function signature and parameter widths.
+Determine the exact mathematical or logical operation performed.
+Simplify obfuscated arithmetic into human-readable expressions.
+Identify intermediate and final integer widths.
+Reconstruct equivalent C-style pseudocode.
+Document conditional behavior and state transitions.
+Identify functions that are mathematically equivalent despite
+having different instruction sequences.
+Provide instruction-level evidence supporting each conclusion.
+Assign a confidence rating to each recovered behavior.
+Characterize the obfuscation techniques present.
+Distinguish meaningful operations from redundant computations.
+Identify unresolved expressions and explain why they remain
+unresolved.
+Do not infer intended business requirements from export names.
+Do not assume any two functions are equivalent without evidence.
